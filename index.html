@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Salma Abdelmaksoud - .NET Full Stack Developer Portfolio. Expert in ASP.NET, Angular, C#, and modern web technologies.">
+    <meta name="keywords" content="Salma Abdelmaksoud, .NET Developer, Full Stack, C#, Angular, Web Developer">
+    <meta property="og:title" content="Salma Abdelmaksoud | .NET Full Stack Developer">
+    <meta property="og:description" content="Building scalable, modern, and user-friendly web applications">
+    <meta property="og:type" content="website">
+    <title>Salma Abdelmaksoud | .NET Full Stack Developer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #0a0b10;
+            --bg-card: #12141c;
+            --bg-hover: #1a1d28;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --text-light: #64748b;
+            --purple: #7c3aed;
+            --purple-light: #a78bfa;
+            --purple-dark: #6d28d9;
+            --purple-glow: rgba(124, 58, 237, 0.12);
+            --border: #1e293b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: var(--purple);
+            color: white;
+        }
+
+        .navbar {
+            background: rgba(10, 11, 16, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--text) !important;
+            font-size: 1.25rem;
+            letter-spacing: -0.5px;
+        }
+
+        .navbar-brand span {
+            color: var(--purple-light);
+        }
+
+        .nav-link {
+            color: var(--text-muted) !important;
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem !important;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--purple-light) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--purple);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 50%;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            background: linear-gradient(180deg, var(--bg) 0%, #0d0f16 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--purple-glow) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            background: var(--purple-glow);
+            border: 1px solid rgba(124, 58, 237, 0.25);
+            border-radius: 50px;
+            color: var(--purple-light);
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero-title {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-title .highlight {
+            color: var(--purple-light);
+        }
+
+        .hero-subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 480px;
+            line-height: 1.7;
+        }
+
+        .btn-main {
+            padding: 0.75rem 1.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.25s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-primary-main {
+            background: var(--purple);
+            color: white;
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.25);
+        }
+
+        .btn-primary-main:hover {
+            background: var(--purple-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(124, 58, 237, 0.35);
+            color: white;
+        }
+
+        .btn-outline-main {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline-main:hover {
+            border-color: var(--purple);
+            color: var(--purple-light);
+            background: var(--purple-glow);
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-image {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--purple);
+            box-shadow: 0 0 60px rgba(124, 58, 237, 0.15), 0 0 100px rgba(124, 58, 237, 0.05);
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-image-ring {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        section {
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .section-label {
+            color: var(--purple-light);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 3vw, 2.25rem);
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            max-width: 500px;
+            line-height: 1.6;
+        }
+
+        .about-text {
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .about-image {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.03);
+        }
+
+        .stat-box {
+            padding: 1.25rem;
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stat-box:hover {
+            border-color: var(--purple);
+            transform: translateY(-2px);
+        }
+
+        .stat-number {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--purple-light);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .skill-group {
+            margin-bottom: 2rem;
+        }
+
+        .skill-group-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text);
+        }
+
+        .skill-group-title i {
+            color: var(--purple-light);
+            width: 24px;
+            font-size: 0.9rem;
+        }
+
+        .skill-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin: 0.25rem;
+            transition: all 0.25s;
+            cursor: default;
+        }
+
+        .skill-tag:hover {
+            border-color: var(--purple);
+            color: var(--purple-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.1);
+        }
+
+        .skill-tag i {
+            font-size: 0.8rem;
+            color: var(--purple-light);
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s;
+            height: 100%;
+            position: relative;
+        }
+
+        .project-card:hover {
+            border-color: var(--purple);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(124, 58, 237, 0.1);
+        }
+
+        .project-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 220px;
+        }
+
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.08);
+        }
+
+        .project-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 11, 16, 0.9), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-body {
+            padding: 1.75rem;
+        }
+
+        .project-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text);
+        }
+
+        .project-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 1.25rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-tag {
+            padding: 0.3rem 0.75rem;
+            background: var(--purple-glow);
+            color: var(--purple-light);
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .project-link {
+            flex: 1;
+            padding: 0.65rem;
+            border-radius: 8px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.25s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+        }
+
+        .project-link.demo {
+            background: var(--purple);
+            color: white;
+        }
+
+        .project-link.demo:hover {
+            background: var(--purple-dark);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .project-link.gh {
+            background: var(--bg-hover);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        .project-link.gh:hover {
+            border-color: var(--purple);
+            color: var(--purple-light);
+        }
+
+        .resume-box {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, rgba(109, 40, 217, 0.04) 100%);
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            border-radius: 20px;
+            padding: 3.5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .resume-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.08) 0%, transparent 70%);
+        }
+
+        .resume-box > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .resume-box h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .resume-box p {
+            color: var(--text-muted);
+            margin-bottom: 1.75rem;
+            max-width: 420px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+
+        .contact-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            height: 100%;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg);
+            border-radius: 10px;
+            margin-bottom: 0.75rem;
+            border: 1px solid var(--border);
+            transition: all 0.25s;
+        }
+
+        .contact-item:hover {
+            border-color: var(--purple);
+            transform: translateX(4px);
+        }
+
+        .contact-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--purple-glow);
+            color: var(--purple-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.9rem;
+        }
+
+        .socials {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+            justify-content: center;
+        }
+
+        .social-link {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.25s;
+            font-size: 1rem;
+        }
+
+        .social-link:hover {
+            background: var(--purple);
+            border-color: var(--purple);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.25);
+        }
+
+        .footer {
+            border-top: 1px solid var(--border);
+            padding: 2.5rem 0;
+            text-align: center;
+        }
+
+        .footer p {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .footer .heart {
+            color: var(--purple-light);
+            display: inline-block;
+            animation: heartbeat 1.5s ease infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.15); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.15); }
+            70% { transform: scale(1); }
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            width: 44px;
+            height: 44px;
+            background: var(--purple);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            background: var(--purple-dark);
+            transform: translateY(-3px);
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 991.98px) {
+            .hero {
+                padding-top: 100px;
+                text-align: center;
+            }
+            .hero-subtitle {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-image {
+                width: 240px;
+                height: 240px;
+                margin-top: 2.5rem;
+            }
+            section {
+                padding: 4rem 0;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            .project-links {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Salma Abdelmaksoud<span>.</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" style="border-color: var(--border);">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="#contact" class="btn-main btn-primary-main" style="padding: 0.5rem 1.25rem; font-size: 0.85rem;">
+                            Hire Me
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-lg-7 text-center text-lg-start">
+                    <div class="hero-badge">Available for Hire</div>
+                    <h1 class="hero-title">
+                        Hi, I'm <span class="highlight">Salma Abdelmaksoud</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        .NET Full Stack Developer specializing in Building Scalable, Modern, and User-Friendly Web Applications with clean code and best practices.
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap justify-content-center justify-content-lg-start">
+                        <a href="#projects" class="btn-main btn-primary-main">
+                            <i class="fas fa-rocket"></i> View Projects
+                        </a>
+                        <a href="#contact" class="btn-main btn-outline-main">
+                            <i class="fas fa-envelope"></i> Contact Me
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-5 text-center">
+                    <div class="hero-image-wrapper">
+                        <div class="hero-image-ring"></div>
+                        <img src="45bd9f88-ccac-4a53-97f5-80f948312cbf.png" alt="Salma Abdelmaksoud - .NET Full Stack Developer" class="hero-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5 fade-up">
+                    <div class="about-image">
+                        <img src="istockphoto-1325276224-612x612.jpg" alt="Coding workspace">
+                    </div>
+                </div>
+                <div class="col-lg-7 fade-up">
+                    <span class="section-label">About Me</span>
+                    <h2 class="section-title">Passionate About Building Great Software</h2>
+                    <p class="about-text mb-4">
+                        I'm a dedicated .NET Full Stack Developer with a strong foundation in both frontend and backend technologies. I specialize in creating robust web applications using the .NET ecosystem, Angular, and modern JavaScript frameworks.
+                    </p>
+                    <p class="about-text mb-4">
+                        My approach combines clean architecture principles with user-centered design. I believe in writing maintainable code, following best practices, and continuously learning to stay ahead in this fast-evolving field. Whether it's building RESTful APIs or crafting responsive interfaces, I bring precision and creativity to every project.
+                    </p>
+                    <div class="row g-3">
+                        <div class="col-4">
+                            <div class="stat-box">
+                                <div class="stat-number">1+</div>
+                                <div class="stat-label">Years Exp.</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-box">
+                                <div class="stat-number">2+</div>
+                                <div class="stat-label">Projects</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-box">
+                                <div class="stat-number">15+</div>
+                                <div class="stat-label">Technologies</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" style="background: #08090d;">
+        <div class="container">
+            <div class="text-center mb-5 fade-up">
+                <span class="section-label">Expertise</span>
+                <h2 class="section-title">Technical Skills</h2>
+                <p class="section-subtitle mx-auto">Technologies and tools I use to bring ideas to life</p>
+            </div>
+            
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-4 col-md-6 fade-up">
+                    <div class="skill-group">
+                        <div class="skill-group-title">
+                            <i class="fas fa-laptop-code"></i> Frontend
+                        </div>
+                        <div class="d-flex flex-wrap">
+                            <span class="skill-tag"><i class="fab fa-html5"></i> HTML5</span>
+                            <span class="skill-tag"><i class="fab fa-css3-alt"></i> CSS3</span>
+                            <span class="skill-tag"><i class="fab fa-js"></i> JavaScript</span>
+                            <span class="skill-tag"><i class="fab fa-angular"></i> Angular</span>
+                            <span class="skill-tag"><i class="fab fa-bootstrap"></i> Bootstrap</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 fade-up">
+                    <div class="skill-group">
+                        <div class="skill-group-title">
+                            <i class="fas fa-server"></i> Backend
+                        </div>
+                        <div class="d-flex flex-wrap">
+                            <span class="skill-tag"><i class="fas fa-copyright"></i> C++</span>
+                            <span class="skill-tag"><i class="fab fa-microsoft"></i> C#</span>
+                            <span class="skill-tag"><i class="fab fa-java"></i> Java</span>
+                            <span class="skill-tag"><i class="fab fa-php"></i> PHP</span>
+                            <span class="skill-tag"><i class="fab fa-python"></i> Python</span>
+                            <span class="skill-tag"><i class="fas fa-globe"></i> ASP.NET MVC</span>
+                            <span class="skill-tag"><i class="fas fa-database"></i> LINQ</span>
+                            <span class="skill-tag"><i class="fas fa-cubes"></i> Entity Framework</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 fade-up">
+                    <div class="skill-group">
+                        <div class="skill-group-title">
+                            <i class="fas fa-database"></i> Database & Tools
+                        </div>
+                        <div class="d-flex flex-wrap">
+                            <span class="skill-tag"><i class="fas fa-server"></i> SQL Server</span>
+                            <span class="skill-tag"><i class="fas fa-database"></i> PostgreSQL</span>
+                            <span class="skill-tag"><i class="fas fa-leaf"></i> MongoDB</span>
+                            <span class="skill-tag"><i class="fas fa-code-branch"></i> Git</span>
+                            <span class="skill-tag"><i class="fas fa-plug"></i> REST API</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <div class="text-center mb-5 fade-up">
+                <span class="section-label">Portfolio</span>
+                <h2 class="section-title">Featured Projects</h2>
+                <p class="section-subtitle mx-auto">Real-world applications I've built from scratch</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-6 fade-up">
+                    <div class="project-card">
+                        <div class="project-img-wrapper">
+                            <img src="Screenshot 2026-04-25 032248.png" alt="Chick Chicken - Food Ordering Website" class="project-img">
+                            <div class="project-overlay">
+                                <span style="color: white; font-size: 0.85rem; font-weight: 600;">
+                                    <i class="fas fa-eye me-2"></i>Preview Project
+                                </span>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Chick Chicken</h3>
+                            <p class="project-desc">
+                                A modern food ordering platform for fried chicken, sandwiches, and beverages. Features include dynamic menu browsing, cart management, user authentication, and real-time order tracking with a responsive, appetizing UI design.
+                            </p>
+                            <div class="project-tags">
+                                <span class="project-tag">HTML5</span>
+                                <span class="project-tag">CSS3</span>
+                                <span class="project-tag">JavaScript</span>
+                                <span class="project-tag">Bootstrap</span>
+                                <span class="project-tag">Angular</span>
+                                <span class="project-tag">REST API</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="#" class="project-link demo" onclick="alert('Live demo coming soon!')">
+                                    <i class="fas fa-external-link-alt"></i> Live Demo
+                                </a>
+                                <a href="#" class="project-link gh" onclick="alert('GitHub repo coming soon!')">
+                                    <i class="fab fa-github"></i> GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 fade-up">
+                    <div class="project-card">
+                        <div class="project-img-wrapper">
+                            <img src="Screenshot 2026-04-25 032333.png" alt="Nualla Shop - E-Commerce Beauty Store" class="project-img">
+                            <div class="project-overlay">
+                                <span style="color: white; font-size: 0.85rem; font-weight: 600;">
+                                    <i class="fas fa-eye me-2"></i>Preview Project
+                                </span>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Nualla Shop</h3>
+                            <p class="project-desc">
+                                A complete e-commerce platform for beauty and makeup products. Includes product catalog with filtering, shopping cart, wishlist, user profiles, secure checkout, and an elegant admin dashboard for inventory management.
+                            </p>
+                            <div class="project-tags">
+                                <span class="project-tag">HTML5</span>
+                                <span class="project-tag">CSS3</span>
+                                <span class="project-tag">JavaScript</span>
+                                <span class="project-tag">Bootstrap</span>
+                                <span class="project-tag">REST API</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="#" class="project-link demo" onclick="alert('Live demo coming soon!')">
+                                    <i class="fas fa-external-link-alt"></i> Live Demo
+                                </a>
+                                <a href="#" class="project-link gh" onclick="alert('GitHub repo coming soon!')">
+                                    <i class="fab fa-github"></i> GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="resume" style="background: #08090d;">
+        <div class="container">
+            <div class="row justify-content-center fade-up">
+                <div class="col-lg-8">
+                    <div class="resume-box">
+                        <h3>Download My Resume</h3>
+                        <p>Get the complete overview of my experience, education, technical skills, and professional achievements.</p>
+                   <a href="https://drive.google.com/file/d/1vyb5w22CKLX_omngPS3eQ_pKR1yPHvRD/view?usp=sharing" class="btn-main btn-primary-main" download>
+    <i class="fas fa-download"></i> Download CV
+</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <div class="text-center mb-5 fade-up">
+                <span class="section-label">Get in Touch</span>
+                <h2 class="section-title">Let's Work Together</h2>
+                <p class="section-subtitle mx-auto">Have a project in mind? I'd love to hear about it.</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-5 col-md-8 fade-up">
+                    <div class="contact-card">
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <div style="font-weight: 600; font-size: 0.9rem;">Email</div>
+                                <div style="color: var(--text-muted); font-size: 0.85rem;">salma.abdelmaksoud50@email.com</div>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <div style="font-weight: 600; font-size: 0.9rem;">Location</div>
+                                <div style="color: var(--text-muted); font-size: 0.85rem;">Remote / Worldwide</div>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                            <div>
+                                <div style="font-weight: 600; font-size: 0.9rem;">Availability</div>
+                                <div style="color: var(--text-muted); font-size: 0.85rem;">Open to Full-time & Freelance</div>
+                            </div>
+                        </div>
+                        
+                        <div class="socials">
+                            <a href="https://www.linkedin.com/in/salma-abdelmaksoud-mahmoud/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://github.com/Salmaabdelmaksoud" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
+                                <i class="fab fa-github"></i>
+                            
+                            </a>
+                                                      <a href="https://www.facebook.com/salma.abdelmaksoud.283908" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="https://www.instagram.com/salma_abdelmaksoud_/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>
+                 2026 Salma Abdelmaksoud. Built with <span class="heart"><i class="fas fa-heart"></i></span> and clean code.
+            </p>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        const scrollTop = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            scrollTop.classList.toggle('visible', window.scrollY > 500);
+        });
+
+        scrollTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                if (window.scrollY >= section.offsetTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+            });
+        });
+
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            navbar.style.boxShadow = window.scrollY > 50 ? '0 4px 20px rgba(0,0,0,0.3)' : 'none';
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
